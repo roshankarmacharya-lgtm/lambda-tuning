@@ -43,13 +43,21 @@ Surprise!! The optimal cost and speed for this lambda when we increase its memor
 
 <img width="1534" height="706" alt="image" src="https://github.com/user-attachments/assets/078e15c8-3c09-45ee-9e29-3761725e4f50" />
 
-Average response time has gone from 209 ms to 49 ms.
+Average response time has gone from 209 ms to 49 ms. Yaay!!
+
+My test result was simple. But for any result graph, we can easily analyze and identify the best case configuration for our lambda. Here are some other sample results:
+
+<img width="825" height="445" alt="image" src="https://github.com/user-attachments/assets/848f719a-dfc0-4f7f-ba04-1e222e2023ee" />
+
+<img width="825" height="445" alt="image" src="https://github.com/user-attachments/assets/0dbb93ae-8d0f-4aac-944b-e104bfb17615" />
+
 
 
 Takeaways:
 - Lambda tuning is not just code optimization but the configurations too.
-- AWS Lambda Power Tuning
-- 
+- AWS Lambda Power Tuning comes very handy to know what is the optimal configuration for our lambda. 
+- AWS Pricing calculator also helps to verify these results. (This is not included in this project)
+  
 
 Useful Links:
 https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:451282441545:applications~aws-lambda-power-tuning
