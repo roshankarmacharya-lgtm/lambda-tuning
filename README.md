@@ -7,6 +7,54 @@ In this project, I have a simple lambda function written in python to create and
 
 Lets go'
 
+Lets start with very basic Lambda here with default configuration (128 mb memory with no concurrancy) and deploy. (Assumption is that you know how to create lambda to read and write Dynamodb)
+<img width="944" height="337" alt="Screenshot 2026-08-30 at 6 16 19 PM" src="https://github.com/user-attachments/assets/4d6e26f6-b80e-43f5-a2e7-e4e011d5a190" />
+
+Now, lets quickly run a Load test. I am using Postman to see its performance with 10 virtual users and 5 minutes of test duration.
+<img width="1524" height="507" alt="image" src="https://github.com/user-attachments/assets/8cadf19b-18dc-4b7a-aca8-ccdd2848ae47" />
+
+Not bad! We have average response time to be 209 ms.
+
+Question still remains, is this the best and optimal configuration for the Lambda? Now let run AWS Lambda Power Tuning and see the results. For this power tuning execution we are using following:  
+
+{
+  "lambdaARN": "*** Lambda ARN",  
+  "powerValues": [. 
+    128,  
+    256,  
+    512,  
+    1024. 
+  ],  
+  "num": 10,  
+  "payload": {. 
+    "operation": "list",  
+    "tableName": "lambda-apigateway",  
+    "payload": {}. 
+  },  
+  "parallelInvocation": true,  
+  "strategy": "cost". 
+}. 
+And here is the result:
+
+<img width="1886" height="857" alt="image" src="https://github.com/user-attachments/assets/eb1c0357-31fa-4be3-a380-73e2c2e0f9c3" />
+
+
+Surprise!! The optimal cost and speed for this lambda when we increase its memory from 128 mb to 1024 mb. Lets validate in load test as well if we really gain speed. We will do the same load test that we did in POSTMAN earler.
+
+<img width="1534" height="706" alt="image" src="https://github.com/user-attachments/assets/078e15c8-3c09-45ee-9e29-3761725e4f50" />
+
+Average response time has gone from 209 ms to 49 ms.
+
+
+Takeaways:
+- Lambda tuning is not just code optimization but the configurations too.
+- AWS Lambda Power Tuning
+- 
+
+
+
+
+
 
 
 
